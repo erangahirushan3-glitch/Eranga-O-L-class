@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10, 11 ශ්‍රේණි ව්‍යාපාර හා ගිණුම්කරණ | Eranga Hirushan</title>
+    
+    <!-- Google Fonts: Noto Sans Sinhala & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+                        poppins: ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071126',
+                            900: '#0B1938',
+                            800: '#0F254B',
+                            700: '#17366B',
+                        },
+                        royal: '#1E40AF',
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#F5B82E',
+                            600: '#D97706',
+                        },
+                        crimson: {
+                            500: '#EF4444',
+                            600: '#C81E2B',
+                            700: '#A51621',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #FDE68A 0%, #F5B82E 55%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #0B1938;
+            background-image: 
+                radial-gradient(at 85% 20%, rgba(245, 184, 46, 0.18) 0px, transparent 50%),
+                radial-gradient(at 15% 80%, rgba(30, 64, 175, 0.35) 0px, transparent 55%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- Hidden File Input for Live Photo Preview Upload -->
+    <input type="file" id="lecturer-photo-input" accept="image/*" class="hidden">
+
+    <!-- =====================================================================
+         🔧 EASY CONFIGURATION SECTION (මෙතනින් ඔයාගේ විස්තර වෙනස් කරගන්න)
+         ===================================================================== -->
+    <script>
+        const CLASS_CONFIG = {
+            // 1. WhatsApp අංකය (94 සමඟ මුල 0 නැතුව දාන්න. උදා: 94712345678)
+            whatsappNumber: "94717320512",
+            
+            // 2. Website එකේ පෙන්වන දුරකථන අංක දෙක
+            displayPhone1: "071 7320512",
+            displayPhone2: "077 4213585",
+            
+            // 3. ඔයාගේ ඡායාරූපය (Hosting කරන විට classsiic.jpg එම Folder එකටම දාන්න)
+            lecturerPhotoUrl: "classsiic.jpg",
+            
+            // 4. පන්ති පැවැත්වෙන ස්ථානය
+            location: "ලග්ගල (Laggala)"
+        };
+
+        // Crisp SVG Portrait Fallback so no broken image icon ever appears in preview
+        const FALLBACK_AVATAR_URI = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#17366B"/>
+                        <stop offset="100%" stop-color="#0B1938"/>
+                    </linearGradient>
+                    <linearGradient id="goldRing" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FDE68A"/>
+                        <stop offset="100%" stop-color="#F5B82E"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="450" fill="url(#bgGrad)"/>
+                <circle cx="200" cy="155" r="76" fill="#0F254B" stroke="url(#goldRing)" stroke-width="5"/>
+                <circle cx="200" cy="142" r="34" fill="#F5B82E" opacity="0.9"/>
+                <path d="M135 215 C135 182, 265 182, 265 215" fill="#F5B82E" opacity="0.9"/>
+                <path d="M75 450 C75 315, 325 315, 325 450 Z" fill="#1E40AF" opacity="0.65"/>
+                <rect x="65" y="268" width="270" height="38" rx="19" fill="#C81E2B" stroke="#F5B82E" stroke-width="2"/>
+                <text x="200" y="292" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ERANGA HIRUSHAN</text>
+                <text x="200" y="332" font-family="Arial, sans-serif" font-size="13" fill="#FDE68A" text-anchor="middle">Click "📷 Photo Upload" below</text>
+                <text x="200" y="352" font-family="Arial, sans-serif" font-size="12" fill="#CBD5E1" text-anchor="middle">to preview classsiic.jpg here</text>
+            </svg>
+        `);
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #0F254B;
+            background-image: 
+                radial-gradient(at 85% 20%, rgba(245, 158, 11, 0.16) 0px, transparent 50%),
+                radial-gradient(at 15% 80%, rgba(30, 64, 175, 0.35) 0px, transparent 55%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- =====================================================================
+         🔧 EASY CONFIGURATION SECTION (මෙතනින් ඔයාගේ විස්තර වෙනස් කරගන්න)
+         ===================================================================== -->
+    <script>
+        const CLASS_CONFIG = {
+            // 1. WhatsApp අංකය (94 සමඟ මුල 0 නැතුව දාන්න. උදා: 94712345678)
+            whatsappNumber: "947XXXXXXXX",
+            
+            // 2. Website එකේ පෙන්වන දුරකථන අංක දෙක
+            displayPhone1: "07X XXX XXXX",
+            displayPhone2: "07X XXX XXXX",
+            
+            // 3. ඔයාගේ ඡායාරූපය (අලුතින් ලබා දුන් classsiic.jpg ඡායාරූපය)
+            lecturerPhotoUrl: "classsiic.jpg",
+            
+            // 4. පන්ති පැවැත්වෙන ස්ථානය
+            location: "ලග්ගල (Laggala)"
+        };
+    </script>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 font-poppins font-extrabold text-xl shadow-md">
+                        A+
+                    </div>
+                    <div>
+                        <span class="block font-bold text-base sm:text-lg leading-tight text-white">ව්‍යාපාර හා ගිණුම්කරණ</span>
+                        <span class="block text-xs text-gold-400 font-poppins font-medium">Eranga Hirushan • සිංහල මාධ්‍ය</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#features" class="text-slate-200 hover:text-gold-400 transition">පන්තියේ විශේෂතා</a>
+                    <a href="#syllabus" class="text-slate-200 hover:text-gold-400 transition">විෂය නිර්දේශය & කාලසටහන</a>
+                    <a href="#lecturer" class="text-slate-200 hover:text-gold-400 transition">දේශකවරයා</a>
+                    <a href="#register" class="bg-crimson-600 hover:bg-crimson-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition transform hover:scale-105">
+                        අදම ලියාපදිංචි වන්න
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#features" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-white/10">පන්තියේ විශේෂතා</a>
+            <a href="#syllabus" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-white/10">විෂය නිර්දේශය & කාලසටහන</a>
+            <a href="#lecturer" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-white/10">දේශකවරයා</a>
+            <a href="#register" class="mobile-link block text-center mt-3 bg-crimson-600 text-white px-4 py-3 rounded-xl font-bold shadow">
+                අදම ලියාපදිංචි වන්න
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-pattern relative overflow-hidden text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Top Ribbon Badge -->
+                    <div class="inline-flex items-center gap-2 bg-crimson-600 border border-gold-400/60 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg mb-5">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                        <span>නව පන්ති ඇරඹුම! • නවක සිසුන් දැන් බඳවා ගැනේ!</span>
+                    </div>
+
+                    <!-- Grade Title -->
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-1">
+                        10, 11 ශ්‍රේණි
+                    </h2>
+
+                    <!-- Main Subject Title -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-3 gold-text-gradient drop-shadow">
+                        ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යයනය
+                    </h1>
+
+                    <!-- Medium & Format Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-6">
+                        <span class="text-lg sm:text-xl font-bold text-white bg-white/10 border border-white/20 px-4 py-1 rounded-xl">
+                            සිංහල මාධ්‍ය
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-gold-300 bg-crimson-700/80 border border-gold-500/40 px-4 py-1.5 rounded-xl font-poppins">
+                            Individual & Group Classes <span class="font-sinhala text-white">(තනි හෝ කණ්ඩායම් පන්ති)</span>
+                        </span>
+                    </div>
+
+                    <!-- Key Bullet Points from Poster -->
+                    <ul class="space-y-3 text-left max-w-xl mx-auto lg:mx-0 mb-8 text-slate-100 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-gold-400 text-xl mt-0.5"></i>
+                            <span>නව විෂය නිර්දේශයට අනුව මුල සිට සරලව ඉගැන්වීම.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-gold-400 text-xl mt-0.5"></i>
+                            <span>ප්‍රශ්න පත්‍ර සාකච්ඡාව, විශේෂ පුනරීක්ෂණ සහ කෙටි ක්‍රම.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-crimson-500 text-xl mt-0.5"></i>
+                            <span>ස්ථානය: <strong class="text-gold-400">ලග්ගල (Laggala)</strong></span>
+                        </li>
+                    </ul>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#register" class="w-full sm:w-auto text-center bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-gold-500/20 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-user-plus mr-2"></i> අදම ලියාපදිංචි වන්න
+                        </a>
+                        <a id="hero-wa-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> WhatsApp විමසීම්
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Poster Style Highlight Card & Lecturer -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Floating 'A' Grade Badge (Matches Poster) -->
+                        <div class="absolute -top-4 -right-2 sm:-right-5 z-20 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-crimson-600 to-crimson-700 border-4 border-gold-400 shadow-2xl flex flex-col items-center justify-center text-center p-2 transform rotate-6">
+                            <span class="font-poppins font-extrabold text-3xl sm:text-4xl text-gold-400 leading-none">A</span>
+                            <span class="text-[10px] sm:text-xs font-bold text-white leading-tight mt-1">සාමාර්ථයක් කරා නිවැරදි මගපෙන්වීම</span>
+                        </div>
+
+                        <!-- Main Card -->
+                        <div class="bg-gradient-to-b from-navy-700 to-navy-900 border-2 border-gold-500/50 rounded-3xl overflow-hidden shadow-2xl">
+                            <div class="relative bg-gradient-to-tr from-navy-900 via-royal/40 to-gold-500/30 pt-6 px-6 flex justify-center">
+                                <div class="w-64 sm:w-72 h-72 sm:h-80 rounded-t-2xl overflow-hidden shadow-lg border-t-2 border-x-2 border-gold-400/60 bg-navy-800 relative group">
+                                    <img id="hero-lecturer-img" src="classsiic.jpg" alt="Eranga Hirushan" 
+                                         onerror="this.onerror=null; this.src=FALLBACK_AVATAR_URI;"
+                                         class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105">
+                                    
+                                    <!-- Subtle Floating Photo Upload Button for Live Preview -->
+                                    <button type="button" onclick="triggerPhotoUpload()" title="ඔබගේ ඡායාරූපය තෝරා සජීවීව බලන්න"
+                                        class="absolute bottom-3 right-3 z-20 bg-navy-950/85 hover:bg-crimson-600 text-gold-300 hover:text-white border border-gold-400/60 backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs font-poppins font-semibold shadow-lg transition flex items-center gap-1.5 cursor-pointer">
+                                        <span>📷 Photo Upload (Preview)</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-5 border-t-2 border-gold-500 text-center relative z-10">
+                                <span class="inline-block bg-gold-500 text-navy-950 text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">
+                                    මෙහෙයවීම
+                                </span>
+                                <h3 class="font-poppins font-bold text-2xl text-white">Eranga Hirushan</h3>
+                                <p class="font-poppins text-xs sm:text-sm text-gold-300 mt-0.5">HND in Business Administration (Following)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Features Section -->
+    <section id="features" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">ඇයි අපේ පන්තියටම එකතු විය යුත්තේ?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800 mt-2">
+                    ව්‍යාපාර හා ගිණුම්කරණ විෂයට <span class="text-royal">A සාමාර්ථයක්</span> තහවුරු කරන විශේෂ වැඩපිළිවෙළ
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 hover:bg-navy-800 group rounded-2xl p-7 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-royal/10 group-hover:bg-gold-500 text-royal group-hover:text-navy-900 flex items-center justify-center text-2xl mb-5 transition">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-800 group-hover:text-white mb-2">
+                        මුල සිට සරලව ඉගැන්වීම
+                    </h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed">
+                        නව විෂය නිර්දේශයට අනුව සෑම පාඩමක්ම මූලික සිද්ධාන්තවල සිට ඕනෑම දරුවෙකුට පහසුවෙන් තේරුම් ගත හැකි ලෙස සරලව උගන්වනු ලැබේ.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 hover:bg-navy-800 group rounded-2xl p-7 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson-600/10 group-hover:bg-gold-500 text-crimson-600 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-5 transition">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-800 group-hover:text-white mb-2">
+                        ප්‍රශ්න පත්‍ර සහ කෙටි ක්‍රම
+                    </h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed">
+                        පසුගිය විභාග ප්‍රශ්න පත්‍ර සාකච්ඡාව, විශේෂ පුනරීක්ෂණ වැඩසටහන් සහ ගිණුම්කරණ ගැටලු ඉක්මනින් විසඳීමේ කෙටි ක්‍රම.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 hover:bg-navy-800 group rounded-2xl p-7 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/20 group-hover:bg-gold-500 text-gold-600 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-5 transition">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-800 group-hover:text-white mb-2">
+                        Individual & Group පන්ති
+                    </h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed">
+                        සිසුන්ගේ අවශ්‍යතාවය අනුව තනි (Individual) හෝ කණ්ඩායම් (Group) පන්ති ලෙස සම්බන්ධ වී සෑම සිසුවෙකු කෙරෙහිම විශේෂ අවධානය.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-slate-50 hover:bg-navy-800 group rounded-2xl p-7 border border-slate-200 hover:border-navy-800 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600/10 group-hover:bg-gold-500 text-emerald-600 group-hover:text-navy-900 flex items-center justify-center text-2xl mb-5 transition">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-800 group-hover:text-white mb-2">
+                        A සාමාර්ථයක් කරා මගපෙන්වීම
+                    </h3>
+                    <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed">
+                        විභාග ඉලක්කගත අනුමාන ප්‍රශ්න සහ මාසික ඇගයීම් මගින් සාමාන්‍ය පෙළ විභාගයේදී විශිෂ්ට 'A' සාමාර්ථයක් ලබා ගැනීමට නිවැරදි මගපෙන්වීම.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus & Schedule Section -->
+    <section id="syllabus" class="py-16 sm:py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-royal font-bold text-sm uppercase tracking-wider">පන්ති විස්තර සහ විෂය නිර්දේශය</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800 mt-2">
+                    10 සහ 11 ශ්‍රේණි පන්ති ව්‍යුහය
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    ඔබ අයත් වන ශ්‍රේණිය තෝරා විෂය කරුණු සහ පන්ති විස්තර පරීක්ෂා කරන්න.
+                </p>
+            </div>
+
+            <!-- Interactive Grade Tabs -->
+            <div class="flex justify-center gap-3 sm:gap-4 mb-10">
+                <button onclick="switchGradeTab('grade10')" id="tab-grade10" class="px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition shadow-md bg-navy-800 text-gold-400 border-2 border-navy-800">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> 10 ශ්‍රේණිය (Grade 10)
+                </button>
+                <button onclick="switchGradeTab('grade11')" id="tab-grade11" class="px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition bg-white text-navy-800 border-2 border-slate-300 hover:border-navy-800">
+                    <i class="fa-solid fa-trophy mr-2"></i> 11 ශ්‍රේණිය (Grade 11)
+                </button>
+            </div>
+
+            <!-- Grade 10 Content -->
+            <div id="content-grade10" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-navy-800">10 ශ්‍රේණිය - ආවරණය වන ප්‍රධාන ඒකක</h3>
+                        <span class="bg-gold-500/20 text-gold-700 text-xs font-bold px-3 py-1 rounded-full">නව පන්ති</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-royal block mb-1">01. ව්‍යාපාර පසුබිම</span>
+                            <p class="text-slate-600 text-xs">ව්‍යාපාරවල මූලික සංකල්ප, අවශ්‍යතා සහ වුවමනා, ව්‍යාපාර වර්ගීකරණය.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-royal block mb-1">02. ව්‍යාපාර පරිසරය</span>
+                            <p class="text-slate-600 text-xs">අභ්‍යන්තර හා බාහිර පරිසර සාධක ව්‍යාපාර කෙරෙහි බලපාන ආකාරය.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-royal block mb-1">03. ව්‍යාපාර සංවිධාන</span>
+                            <p class="text-slate-600 text-xs">තනි පුද්ගල ව්‍යාපාර, හවුල් ව්‍යාපාර, සමාගම් සහ සමුපකාර සමිති.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-crimson-600 block mb-1">04. ගිණුම්කරණ හැඳින්වීම</span>
+                            <p class="text-slate-600 text-xs">ගිණුම්කරණ සමීකරණය, ද්විත්ව සටහන් ක්‍රමය සහ මූලික පොත් සටහන්.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Card Grade 10 -->
+                <div class="lg:col-span-5 bg-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-gold-500/40">
+                    <h3 class="text-xl font-bold text-gold-400 mb-4 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i> 10 ශ්‍රේණිය පන්ති විස්තර
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">මාධ්‍යය:</span>
+                            <span class="font-bold text-white">සිංහල මාධ්‍ය</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">ස්ථානය:</span>
+                            <span class="font-bold text-gold-400">ලග්ගල (Laggala)</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">Group Class (කණ්ඩායම්):</span>
+                            <span class="font-bold text-white">සති අන්ත / දුරකථනයෙන් විමසන්න</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5">
+                            <span class="text-slate-300">Individual (තනි පන්ති):</span>
+                            <span class="font-bold text-emerald-400">ඔබට පහසු වේලාවක් වෙන් කරගත හැක</span>
+                        </div>
+                    </div>
+                    <a href="#register" onclick="preselectGrade('10 ශ්‍රේණිය')" class="mt-6 block w-full text-center bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold py-3.5 rounded-xl transition shadow-lg">
+                        10 ශ්‍රේණියට ලියාපදිංචි වන්න
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grade 11 Content (Hidden by default) -->
+            <div id="content-grade11" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-navy-800">11 ශ්‍රේණිය - O/L ඉලක්කගත ඒකක</h3>
+                        <span class="bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full">O/L විශේෂ</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-royal block mb-1">01. කළමනාකරණය හා අලෙවිකරණය</span>
+                            <p class="text-slate-600 text-xs">කළමනාකරණ කාර්යයන්, අලෙවිකරණ මිශ්‍රය (4P) සහ ව්‍යාපාර සැලසුම්.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-crimson-600 block mb-1">02. මූල්‍ය ප්‍රකාශන පිළියෙළ කිරීම</span>
+                            <p class="text-slate-600 text-xs">ලාභ හෝ අලාභ ප්‍රකාශනය සහ මූල්‍ය තත්ත්ව ප්‍රකාශනය (ගැළපුම් සහිතව).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-royal block mb-1">03. බැංකු සැසඳුම් සහ වැරදි නිවැරදි කිරීම</span>
+                            <p class="text-slate-600 text-xs">විභාගයට අනිවාර්යයෙන්ම ලැබෙන ගිණුම්කරණ ගැටලු පහසු කෙටි ක්‍රමවලින්.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-emerald-700 block mb-1">04. පසුගිය විභාග ප්‍රශ්න පත්‍ර</span>
+                            <p class="text-slate-600 text-xs">පසුගිය වසර 10ක O/L ප්‍රශ්න පත්‍ර සහ පළාත් ප්‍රශ්න පත්‍ර සාකච්ඡාව.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Card Grade 11 -->
+                <div class="lg:col-span-5 bg-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-gold-500/40">
+                    <h3 class="text-xl font-bold text-gold-400 mb-4 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i> 11 ශ්‍රේණිය පන්ති විස්තර
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">මාධ්‍යය:</span>
+                            <span class="font-bold text-white">සිංහල මාධ්‍ය</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">ස්ථානය:</span>
+                            <span class="font-bold text-gold-400">ලග්ගල (Laggala)</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+                            <span class="text-slate-300">Group Class (කණ්ඩායම්):</span>
+                            <span class="font-bold text-white">සති අන්ත / දුරකථනයෙන් විමසන්න</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2.5">
+                            <span class="text-slate-300">Individual (තනි පන්ති):</span>
+                            <span class="font-bold text-emerald-400">ඔබට පහසු වේලාවක් වෙන් කරගත හැක</span>
+                        </div>
+                    </div>
+                    <a href="#register" onclick="preselectGrade('11 ශ්‍රේණිය')" class="mt-6 block w-full text-center bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold py-3.5 rounded-xl transition shadow-lg">
+                        11 ශ්‍රේණියට ලියාපදිංචි වන්න
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecturer Section -->
+    <section id="lecturer" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-royal rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-gold-500/40 flex flex-col md:flex-row items-center gap-8 sm:gap-10">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 flex-shrink-0 rounded-2xl overflow-hidden border-4 border-gold-400 shadow-xl bg-navy-800 relative group">
+                    <img id="bio-lecturer-img" src="classsiic.jpg" alt="Eranga Hirushan" 
+                         onerror="this.onerror=null; this.src=FALLBACK_AVATAR_URI;"
+                         class="w-full h-full object-cover object-top">
+                    <button type="button" onclick="triggerPhotoUpload()" title="ඡායාරූපය වෙනස් කරන්න"
+                        class="absolute bottom-2 right-2 bg-navy-950/85 hover:bg-crimson-600 text-gold-300 hover:text-white border border-gold-400/50 px-2.5 py-1 rounded-lg text-[11px] font-poppins font-medium shadow transition cursor-pointer">
+                        📷 Change
+                    </button>
+                </div>
+                <div class="text-center md:text-left">
+                    <span class="inline-block bg-gold-500/20 text-gold-300 border border-gold-400/40 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
+                        ඔබේ දේශකවරයා
+                    </span>
+                    <h2 class="font-poppins text-3xl sm:text-4xl font-extrabold text-white">Eranga Hirushan</h2>
+                    <p class="font-poppins text-gold-400 font-semibold text-sm sm:text-base mt-1 mb-4">
+                        HND in Business Administration (Following)
+                    </p>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+                        ව්‍යාපාර අධ්‍යයනය හා ගිණුම්කරණය යනු කටපාඩම් කරන විෂයක් නොව ප්‍රායෝගිකව තේරුම් ගත යුතු රසවත් විෂයකි. ලග්ගල ප්‍රදේශයේ සිසු දරු දැරියන්ට 10 සහ 11 ශ්‍රේණිවල විෂය නිර්දේශය මුල සිට ඉතා සරලව සහ කෙටි ක්‍රම ඔස්සේ අවබෝධ කර දෙමින්, O/L විභාගයේදී නියත <strong>'A' සාමාර්ථයක්</strong> කරා රැගෙන යාම මාගේ එකම අරමුණයි.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 text-xs sm:text-sm font-semibold">
+                        <span class="bg-white/10 px-4 py-2 rounded-xl"><i class="fa-solid fa-check text-gold-400 mr-1.5"></i> සරල ඉගැන්වීම් රටාව</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl"><i class="fa-solid fa-check text-gold-400 mr-1.5"></i> තනි හා කණ්ඩායම් පන්ති</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Registration Form Section -->
+    <section id="register" class="py-16 sm:py-24 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-crimson-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-3 shadow">
+                    නවක සිසුන් දැන් බඳවා ගැනේ!
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">
+                    අදම ඔන්ලයින් ලියාපදිංචි වන්න
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    පහත තොරතුරු පුරවා ලියාපදිංචි වන්න. ඉන්පසු එක් ක්ලික් කිරීමකින් ඔබගේ විස්තර WhatsApp හරහා ගුරුතුමා වෙත යොමු කළ හැක.
+                </p>
+            </div>
+
+            <!-- Form Card -->
+            <div id="registration-card" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-navy-800 px-6 py-4 border-b-4 border-gold-500 flex items-center justify-between text-white">
+                    <span class="font-bold text-sm sm:text-base"><i class="fa-solid fa-pen-to-square text-gold-400 mr-2"></i> ශිෂ්‍ය ලියාපදිංචි පෝරමය</span>
+                    <span class="text-xs text-gold-300 font-poppins">100% Free Registration</span>
+                </div>
+
+                <form id="student-form" class="p-6 sm:p-10 space-y-6">
+                    <!-- Error Alert Box (Hidden by default) -->
+                    <div id="form-error" class="hidden bg-red-50 border-l-4 border-crimson-600 text-crimson-700 p-4 rounded-xl text-sm font-medium">
+                        කරුණාකර අත්‍යවශ්‍ය සියලුම තොරතුරු නිවැරදිව ඇතුළත් කරන්න.
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Student Name -->
+                        <div>
+                            <label for="studentName" class="block text-sm font-bold text-navy-800 mb-2">
+                                ශිෂ්‍යයාගේ සම්පූර්ණ නම <span class="text-crimson-600">*</span>
+                            </label>
+                            <input type="text" id="studentName" required placeholder="උදා: කසුන් පෙරේරා"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm">
+                        </div>
+
+                        <!-- Grade Selection -->
+                        <div>
+                            <label for="studentGrade" class="block text-sm font-bold text-navy-800 mb-2">
+                                ශ්‍රේණිය තෝරන්න <span class="text-crimson-600">*</span>
+                            </label>
+                            <select id="studentGrade" required
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm bg-white">
+                                <option value="">-- ශ්‍රේණිය තෝරන්න --</option>
+                                <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය (Grade 10)</option>
+                                <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය (Grade 11)</option>
+                            </select>
+                        </div>
+
+                        <!-- Class Type -->
+                        <div>
+                            <label for="classType" class="block text-sm font-bold text-navy-800 mb-2">
+                                පන්ති වර්ගය <span class="text-crimson-600">*</span>
+                            </label>
+                            <select id="classType" required
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm bg-white">
+                                <option value="Group Class (කණ්ඩායම් පන්ති)">Group Class (කණ්ඩායම් පන්ති)</option>
+                                <option value="Individual Class (තනි පන්ති)">Individual Class (තනි පන්ති)</option>
+                            </select>
+                        </div>
+
+                        <!-- Phone / WhatsApp Number -->
+                        <div>
+                            <label for="studentPhone" class="block text-sm font-bold text-navy-800 mb-2">
+                                දුරකථන / WhatsApp අංකය <span class="text-crimson-600">*</span>
+                            </label>
+                            <input type="tel" id="studentPhone" required placeholder="07X XXX XXXX"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm font-poppins">
+                        </div>
+                    </div>
+
+                    <!-- School Name -->
+                    <div>
+                        <label for="studentSchool" class="block text-sm font-bold text-navy-800 mb-2">
+                            පාසලේ නම <span class="text-crimson-600">*</span>
+                        </label>
+                        <input type="text" id="studentSchool" required placeholder="ඔබ ඉගෙනුම ලබන පාසල ඇතුළත් කරන්න"
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm">
+                    </div>
+
+                    <!-- Optional Notes -->
+                    <div>
+                        <label for="studentNotes" class="block text-sm font-bold text-navy-800 mb-2">
+                            විශේෂ සටහන් / විමසීම් (අත්‍යවශ්‍ය නොවේ)
+                        </label>
+                        <textarea id="studentNotes" rows="3" placeholder="ඔබට පහසු දිනයන් හෝ වෙනත් විමසීම් ඇත්නම් මෙහි සඳහන් කරන්න..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition text-sm"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-700 hover:to-navy-800 text-white font-extrabold text-base sm:text-lg py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-solid fa-circle-check mr-2"></i> ලියාපදිංචිය තහවුරු කරන්න
+                    </button>
+                </form>
+
+                <!-- Confirmation View (Shown after form submit) -->
+                <div id="confirmation-box" class="hidden p-6 sm:p-10 text-center">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-5 shadow-inner">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-800 mb-2">
+                        ලියාපදිංචිය සාර්ථකයි!
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                        ස්තූතියි! ඔබගේ ලියාපදිංචි තොරතුරු සටහන් කරගන්නා ලදී. පන්තියට සම්බන්ධ වීම සඳහා පහත <strong>"WhatsApp හරහා යොමු කරන්න"</strong> බොත්තම ඔබා ගුරුතුමාට පණිවිඩයක් යවන්න.
+                    </p>
+
+                    <!-- Summary Card -->
+                    <div id="summary-details" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-md mx-auto text-left text-sm space-y-2 mb-7">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a id="send-whatsapp-btn" href="#" target="_blank"
+                            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> WhatsApp හරහා යොමු කරන්න
+                        </a>
+                        <button onclick="resetRegistrationForm()" type="button"
+                            class="bg-slate-200 hover:bg-slate-300 text-navy-800 font-bold px-6 py-4 rounded-2xl transition text-sm">
+                            තවත් සිසුවෙකු ලියාපදිංචි කරන්න
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer class="bg-navy-900 text-white pt-14 pb-8 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- Col 1 -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-gold-400 mb-2">10, 11 ශ්‍රේණි ව්‍යාපාර හා ගිණුම්කරණ</h3>
+                    <p class="text-sm text-slate-300 mb-4">
+                        සිංහල මාධ්‍ය • Individual & Group Classes<br>
+                        මෙහෙයවීම: <strong class="text-white">Eranga Hirushan</strong> (HND in Business Administration - Following)
+                    </p>
+                </div>
+
+                <!-- Col 2: Contact Info -->
+                <div>
+                    <h4 class="text-base font-bold text-white uppercase tracking-wider mb-4">විමසීම් සහ ස්ථානය</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-crimson-500 text-lg"></i>
+                            <span>ස්ථානය: <strong id="footer-location" class="text-white">ලග්ගල (Laggala)</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-400 text-lg"></i>
+                            <span>විමසීම්: <strong id="footer-phones" class="text-white font-poppins">07X XXX XXXX / 07X XXX XXXX</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Quick Links -->
+                <div>
+                    <h4 class="text-base font-bold text-white uppercase tracking-wider mb-4">ඉක්මන් සබැඳි</h4>
+                    <div class="flex flex-col space-y-2 text-sm text-slate-300">
+                        <a href="#features" class="hover:text-gold-400 transition">පන්තියේ විශේෂතා</a>
+                        <a href="#syllabus" class="hover:text-gold-400 transition">විෂය නිර්දේශය</a>
+                        <a href="#register" class="hover:text-gold-400 transition">ඔන්ලයින් ලියාපදිංචිය</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-400">
+                &copy; <span id="current-year"></span> Eranga Hirushan - Business & Accounting Classes (Laggala). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floating-wa-btn" href="#" target="_blank" aria-label="Chat on WhatsApp"
+        class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Application JavaScript -->
+    <script>
+        function applyLecturerImage(src) {
+            const heroImg = document.getElementById("hero-lecturer-img");
+            const bioImg = document.getElementById("bio-lecturer-img");
+            if (heroImg) {
+                heroImg.onerror = function() { this.onerror = null; this.src = FALLBACK_AVATAR_URI; };
+                heroImg.src = src;
+            }
+            if (bioImg) {
+                bioImg.onerror = function() { this.onerror = null; this.src = FALLBACK_AVATAR_URI; };
+                bioImg.src = src;
+            }
+        }
+
+        function triggerPhotoUpload() {
+            const input = document.getElementById("lecturer-photo-input");
+            if (input) input.click();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Apply Config Values
+            const baseWaUrl = `https://wa.me/${CLASS_CONFIG.whatsappNumber}?text=${encodeURIComponent("ආයුබෝවන් සර්! 10/11 ශ්‍රේණි ව්‍යාපාර හා ගිණුම්කරණ පන්තිය පිළිබඳ විස්තර දැනගැනීමට අවශ්‍යයි.")}`;
+            
+            document.getElementById("hero-wa-btn").href = baseWaUrl;
+            document.getElementById("floating-wa-btn").href = baseWaUrl;
+
+            // Load persisted preview photo if user previously uploaded one, else try CLASS_CONFIG.lecturerPhotoUrl
+            let savedPhoto = null;
+            try {
+                savedPhoto = localStorage.getItem("eranga_lecturer_preview_photo");
+            } catch (e) {}
+            applyLecturerImage(savedPhoto || CLASS_CONFIG.lecturerPhotoUrl);
+
+            // Handle Live Photo Upload in Preview
+            const photoInput = document.getElementById("lecturer-photo-input");
+            if (photoInput) {
+                photoInput.addEventListener("change", function(event) {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const dataUrl = e.target.result;
+                        applyLecturerImage(dataUrl);
+                        try {
+                            localStorage.setItem("eranga_lecturer_preview_photo", dataUrl);
+                        } catch (storageErr) {
+                            console.warn("Image too large for localStorage persistence, showing for current view.", storageErr);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            document.getElementById("footer-location").textContent = CLASS_CONFIG.location;
+            document.getElementById("footer-phones").textContent = `${CLASS_CONFIG.displayPhone1} / ${CLASS_CONFIG.displayPhone2}`;
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+        });
+
+        // Switch Grade Syllabus Tabs
+        function switchGradeTab(grade) {
+            const tab10 = document.getElementById("tab-grade10");
+            const tab11 = document.getElementById("tab-grade11");
+            const content10 = document.getElementById("content-grade10");
+            const content11 = document.getElementById("content-grade11");
+
+            if (grade === "grade10") {
+                tab10.className = "px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition shadow-md bg-navy-800 text-gold-400 border-2 border-navy-800";
+                tab11.className = "px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition bg-white text-navy-800 border-2 border-slate-300 hover:border-navy-800";
+                content10.classList.remove("hidden");
+                content11.classList.add("hidden");
+            } else {
+                tab11.className = "px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition shadow-md bg-navy-800 text-gold-400 border-2 border-navy-800";
+                tab10.className = "px-6 sm:px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base transition bg-white text-navy-800 border-2 border-slate-300 hover:border-navy-800";
+                content11.classList.remove("hidden");
+                content10.classList.add("hidden");
+            }
+        }
+
+        // Preselect Grade in Registration Form when clicking card button
+        function preselectGrade(gradeValue) {
+            const gradeSelect = document.getElementById("studentGrade");
+            gradeSelect.value = gradeValue;
+        }
+
+        // Handle Student Registration Form Submission
+        const studentForm = document.getElementById("student-form");
+        const confirmationBox = document.getElementById("confirmation-box");
+        const errorBox = document.getElementById("form-error");
+
+        studentForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("studentName").value.trim();
+            const grade = document.getElementById("studentGrade").value;
+            const classType = document.getElementById("classType").value;
+            const phone = document.getElementById("studentPhone").value.trim();
+            const school = document.getElementById("studentSchool").value.trim();
+            const notes = document.getElementById("studentNotes").value.trim();
+
+            if (!name || !grade || !phone || !school) {
+                errorBox.classList.remove("hidden");
+                return;
+            }
+            errorBox.classList.add("hidden");
+
+            // Save locally in browser storage
+            try {
+                const existing = JSON.parse(localStorage.getItem("eranga_class_registrations") || "[]");
+                existing.push({ name, grade, classType, phone, school, notes, date: new Date().toISOString() });
+                localStorage.setItem("eranga_class_registrations", JSON.stringify(existing));
+            } catch (err) {
+                console.warn("Local storage unavailable", err);
+            }
+
+            // Build Summary HTML
+            document.getElementById("summary-details").innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">නම:</span><span class="font-bold text-navy-800">${escapeHtml(name)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">ශ්‍රේණිය:</span><span class="font-bold text-royal">${escapeHtml(grade)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">පන්ති වර්ගය:</span><span class="font-bold text-navy-800">${escapeHtml(classType)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">පාසල:</span><span class="font-bold text-navy-800">${escapeHtml(school)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">දුරකථන අංකය:</span><span class="font-bold text-navy-800 font-poppins">${escapeHtml(phone)}</span></div>
+            `;
+
+            // Prepare WhatsApp Pre-filled Message
+            const waMessage = `*නව ශිෂ්‍ය ලියාපදිංචිය - ව්‍යාපාර හා ගිණුම්කරණ (ලග්ගල)*\n\n` +
+                `👤 *නම:* ${name}\n` +
+                `🎓 *ශ්‍රේණිය:* ${grade}\n` +
+                `📚 *පන්ති වර්ගය:* ${classType}\n` +
+                `🏫 *පාසල:* ${school}\n` +
+                `📞 *දුරකථන අංකය:* ${phone}\n` +
+                (notes ? `📝 *සටහන්:* ${notes}\n` : ``) +
+                `\nසර්, මම පන්තියට සම්බන්ධ වීමට කැමතියි.`;
+
+            const waLink = `https://wa.me/${CLASS_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+            document.getElementById("send-whatsapp-btn").href = waLink;
+
+            // Toggle View
+            studentForm.classList.add("hidden");
+            confirmationBox.classList.remove("hidden");
+        });
+
+        function resetRegistrationForm() {
+            studentForm.reset();
+            confirmationBox.classList.add("hidden");
+            studentForm.classList.remove("hidden");
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
